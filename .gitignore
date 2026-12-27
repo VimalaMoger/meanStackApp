@@ -1,10 +1,10 @@
-# Environment variables (protects root, backend, and frontend)
+# Dependencies (applies to root, backend/, and frontend/)
+node_modules/
+
+# Environment variables
 .env
 .env.*
 
-# Dependencies & build folders
-node_modules/
+# Angular build & cache files
 dist/
-build/
-__pycache__/
-venv/
+.angular/

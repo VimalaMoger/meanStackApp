@@ -1,57 +1,24 @@
+var userModel = require("./userModel");
 
-var userModel = require('./userModel');
+module.exports.getDataFromDBService = () => {
+    return userModel.find({});
+};
 
-module.exports.getDataFromDBService = () =>{
-     return new Promise(function checkURL(resolve, reject){
-        userModel.find({}, function returnData(error, result){
-            if(error){
-                reject(false);
-            }else{
-                resolve(result);
-            }
-        });
-     });
-    }
+module.exports.createUserDBService = async (userDetails) => {
+    const userModelData = new userModel({
+        name: userDetails.name,
+        email: userDetails.email,
+        phone: userDetails.phone,
+    });
 
-     module.exports.createUserDBService = (userDetails) =>{
-        return new Promise(function checkURL(resolve, reject){
-            var userModelData = new userModel();
-            userModelData.name = userDetails.name;
-            userModelData.address = userDetails.address;
-            userModelData.phone = userDetails.phone;
+    await userModelData.save();
+    return true;
+};
 
-           userModelData.save(function resultHandle(error, result){
-               if(error){
-                   reject(false);
-               }else{
-                   resolve(true);
-               }
-           });
-        });
-    }
-    
-    module.exports.updateUserDBService = (id,userDetails) =>{
-        return new Promise(function checkURL(resolve, reject){
-            userModel.findByIdAndUpdate(id,userDetails, function returnData(error, result){
-                if(error){
-                    reject(false);
-                }else{
-                    resolve(result);
-                }
-            });
-            
-        });
-    }
+module.exports.updateUserDBService = (id, userDetails) => {
+    return userModel.findByIdAndUpdate(id, userDetails, { new: true });
+};
 
-    module.exports.deleteUserDBService = (id) =>{
-        return new Promise(function checkURL(resolve, reject){
-            userModel.findByIdAndDelete(id, function returnData(error, result){
-                if(error){
-                    reject(false);
-                }else{
-                    resolve(result);
-                }
-            });
-            
-        });
-    }
+module.exports.deleteUserDBService = (id) => {
+    return userModel.findByIdAndDelete(id);
+};

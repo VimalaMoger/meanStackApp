@@ -1,0 +1,25 @@
+@baseUrl = http://localhost:8000/user
+
+### Get all items
+GET {{baseUrl}}/getAll
+
+### Create a new item
+POST {{baseUrl}}/create
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "johnDoe3@gmail.net",
+  "phone": "123-123-1234"
+}
+
+### Update an item (replace :id with a real MongoDB _id)
+PUT {{baseUrl}}/update/6b273faa69feeabd4584abb
+Content-Type: application/json
+
+{
+  "name": "Sally Jane"
+}
+
+### Delete an item
+DELETE {{baseUrl}}/delete/6b2873aa69feeabd4584abb

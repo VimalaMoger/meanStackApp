@@ -1,20 +1,26 @@
+var mongoose = require("mongoose");
 
-var mongoose = require('mongoose');
-var Schema = mongoose.Schema;
-var userSchema = new Schema({
-    name:{
+const userSchema = new mongoose.Schema({
+    name: {
         type: String,
-        required:true
+        required: [true, "Name is required"],
+        trim: true,
+        minlength: [2, "Name must be at least 2 characters"],
     },
-    address:{
+    email: {
         type: String,
-        required:true
+        required: [true, "Email is required"],
+        unique: true,
+        lowercase: true,
+        trim: true,
+        match: [/^\S+@\S+\.\S+$/, "Please enter a valid email address"],
     },
-    phone:{
+    phone: {
         type: String,
-        required:true
-    }
-
+        required: [true, "Phone number is required"],
+        trim: true,
+        match: [/^\+?[0-9\s\-()]{7,15}$/, "Please enter a valid phone number"],
+    },
 });
 
-module.exports = mongoose.model('employees', userSchema);
+module.exports = mongoose.model("employees", userSchema);
