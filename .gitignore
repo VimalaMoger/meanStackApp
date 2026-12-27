@@ -1,0 +1,10 @@
+# Environment variables (protects root, backend, and frontend)
+.env
+.env.*
+
+# Dependencies & build folders
+node_modules/
+dist/
+build/
+__pycache__/
+venv/
