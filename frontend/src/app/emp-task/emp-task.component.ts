@@ -1,11 +1,11 @@
-import { CommonModule } from '@angular/common';
+
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-emp-task',
-    imports: [CommonModule, FormsModule],
+    imports: [FormsModule],
     templateUrl: './emp-task.component.html',
     styleUrl: './emp-task.component.css'
 })
