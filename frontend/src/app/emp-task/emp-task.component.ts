@@ -1,12 +1,13 @@
 
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-emp-task',
     imports: [FormsModule],
     templateUrl: './emp-task.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './emp-task.component.css'
 })
 export class EmpTaskComponent{
