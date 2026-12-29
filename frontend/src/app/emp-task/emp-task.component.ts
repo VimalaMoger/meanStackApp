@@ -4,11 +4,10 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-emp-task',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './emp-task.component.html',
-  styleUrl: './emp-task.component.css'
+    selector: 'app-emp-task',
+    imports: [CommonModule, FormsModule],
+    templateUrl: './emp-task.component.html',
+    styleUrl: './emp-task.component.css'
 })
 export class EmpTaskComponent{
  
