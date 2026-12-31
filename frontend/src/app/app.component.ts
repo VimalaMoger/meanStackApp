@@ -1,5 +1,4 @@
 import { Component, ChangeDetectionStrategy } from "@angular/core";
-import { RouterOutlet } from "@angular/router";
 import { EmpTaskComponent } from "./emp-task/emp-task.component";
 
 @Component({

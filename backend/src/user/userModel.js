@@ -17,9 +17,13 @@ const userSchema = new mongoose.Schema({
     },
     phone: {
         type: String,
-        required: [true, "Phone number is required"],
+        required: false,
+        default: "",
         trim: true,
-        match: [/^\+?[0-9\s\-()]{7,15}$/, "Please enter a valid phone number"],
+        match: [
+            /^$|^\+?[0-9\s\-()]{7,15}$/,
+            "Please enter a valid phone number",
+        ],
     },
 });
 

@@ -1,47 +1,138 @@
-<form>
-  <div class="form-group">
-    <label>Name</label>
-    <input type="text"  class="form-control" required [(ngModel)]="name" [ngModelOptions]="{standalone: true}" placeholder="Enter name" id="name" autocomplete="on">
+<div class="container mt-4">
+  <!-- Error and Success Alert Banners (auto-hide after 4s or on input) -->
+  @if (errorMessage) {
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    {{ errorMessage }}
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="clearMessages()"
+    ></button>
+  </div>
+  }
 
+  @if (successMessage) {
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    {{ successMessage }}
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="clearMessages()"
+    ></button>
   </div>
-  <div class="form-group">
-    <label>Address</label>
-    <input type="text" class="form-control"  [(ngModel)]="address" [ngModelOptions]="{standalone: true}" placeholder="enter address" id="address" autocomplete="on">
-  </div>
-  <div class="form-group">
-    <label>Phone</label>
-    <input type="text" class="form-control"  [(ngModel)]="phone" [ngModelOptions]="{standalone: true}" placeholder="enter phone"  id="phone"  autocomplete="on">
-  </div>
+  }
 
-  <button type="submit" (click)="save()" class="btn btn-primary">Submit</button>
-  <!-- <pre>{{f.value}}</pre> -->
-</form>
-<br/>
-<br/>
-<div>
-  <h1>Employees Table</h1>
-  <table class="table table-bordered">
-    <thead>
-      <tr>
-        <th scope="col">Name</th>
-        <th scope="col">Address</th>
-        <th scope="col">Phone</th>
-        <th scope="col">Options</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (emp of EmployeeArray; track emp) {
+  <!-- Dynamic Form Heading (Create vs. Update mode) -->
+  <h2 class="mb-3">
+    {{ currentEmployeeID ? 'Update Employee' : 'Add New Employee' }}
+  </h2>
+
+  <!-- Employee Form (3-column responsive row) -->
+  <form #empForm="ngForm" (ngSubmit)="save()" (input)="clearMessages()">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label for="name" class="form-label">Name</label>
+        <input
+          type="text"
+          class="form-control"
+          id="name"
+          name="name"
+          required
+          [(ngModel)]="name"
+          placeholder="Enter name"
+          autocomplete="name"
+        />
+      </div>
+
+      <div class="col-md-4">
+        <label for="email" class="form-label">Email</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          required
+          [(ngModel)]="email"
+          placeholder="Enter email"
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="col-md-4">
+        <label for="phone" class="form-label">Phone</label>
+        <input
+          type="tel"
+          class="form-control"
+          id="phone"
+          name="phone"
+          [(ngModel)]="phone"
+          placeholder="Enter phone"
+          autocomplete="tel"
+        />
+      </div>
+    </div>
+
+    <!-- Submit / Update and Cancel Action Buttons -->
+    <div class="mt-3">
+      <button type="submit" class="btn btn-primary">
+        {{ currentEmployeeID ? 'Update' : 'Submit' }}
+      </button>
+
+      @if (currentEmployeeID) {
+      <button
+        type="button"
+        (click)="resetForm()"
+        class="btn btn-secondary ms-2"
+      >
+        Cancel
+      </button>
+      }
+    </div>
+  </form>
+
+  <!-- Employees List Table -->
+  <div class="mt-5">
+    <h2>Employees Table</h2>
+    <table class="table table-bordered">
+      <thead>
         <tr>
-          <td>{{emp.name}}</td>
-          <td>{{emp.address}}</td>
-          <td>{{emp.phone}}</td>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Phone</th>
+          <th scope="col">Options</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (emp of EmployeeArray; track emp._id) {
+        <tr>
+          <td>{{ emp.name }}</td>
+          <td>{{ emp.email }}</td>
+          <td>{{ emp.phone }}</td>
           <td>
-            <button type="button" class="btn btn-success" (click)="setUpdate(emp)">Edit</button>
-            <button type="button" class="btn btn-danger" (click)="setDelete(emp)">Delete</button>
+            <button
+              type="button"
+              class="btn btn-success me-2"
+              (click)="setUpdate(emp)"
+            >
+              Edit
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              (click)="setDelete(emp)"
+            >
+              Delete
+            </button>
           </td>
         </tr>
-      }
-
-    </tbody>
-  </table>
+        } @empty {
+        <tr>
+          <td colspan="4" class="text-center">No employees found.</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 </div>
